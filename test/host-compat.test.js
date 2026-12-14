@@ -84,7 +84,18 @@ test('a host with no admission method still exposes nothing', () => {
   const registered = []
   const services = { webServer: webServer(registered), connection: {} }
   run({ get: (name) => services[name], effect() {} })
-  assert.equal(registered.length, 0, 'a connection without requestRejection is not a fence')
+  assert.equal(registered.length, 0, 'a connection without requestRejection or isTrustedRequest is not a fence')
+})
+
+test('a DSH 0.3.0 host exposing isTrustedRequest and admit registers the route', () => {
+  const registered = []
+  run({
+    webServer: webServer(registered),
+    connection: { isTrustedRequest: () => true, admit: () => ({ peer: { principal: { kind: 'owner' } } }) },
+    effect() {},
+  })
+  assert.equal(registered.length, 1)
+  assert.equal(registered[0].kind, 'prefix')
 })
 
 test('the reported host version comes from the live clientModules service', () => {
