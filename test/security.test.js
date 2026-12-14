@@ -209,6 +209,18 @@ test('DSH 0.3.0 connection uses synchronous isTrustedRequest and admit when requ
     admitRequest({ request: req, webServer: {}, connection: { isTrustedRequest: () => true, admit: () => ({ rejection: 401 }) } })?.status,
     401,
   )
+  assert.equal(
+    admitRequest({
+      request: req,
+      webServer: {},
+      connection: {
+        isTrustedRequest: () => true,
+        admit: () => { throw new Error('cannot get property "connection.authentication" without inject') },
+      },
+      authentication: { authenticate: () => ({ peer: { principal: { kind: 'owner' } } }) },
+    }),
+    undefined,
+  )
   await new Promise((resolve) => setImmediate(resolve))
 })
 
