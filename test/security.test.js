@@ -191,6 +191,39 @@ test('admission still checks the method and the content type after the fence', (
   )
 })
 
+test('DSH 0.3.0 connection uses synchronous isTrustedRequest and admit when requestRejection is absent', async () => {
+  let admits = 0
+  const admit = () => {
+    admits++
+    return { peer: { principal: { kind: 'owner' } } }
+  }
+  const req = request({ host: '127.0.0.1:13787', 'content-type': 'application/json' })
+  assert.equal(admitRequest({ request: req, webServer: {}, connection: { isTrustedRequest: () => true, admit } }), undefined)
+  assert.equal(admits, 1)
+  admits = 0
+  for (const trust of [() => false, () => null, () => Promise.resolve(true), () => Promise.reject(new Error('async')), () => { throw new Error('boom') }]) {
+    assert.equal(admitRequest({ request: req, webServer: {}, connection: { isTrustedRequest: trust, admit } })?.status, 403)
+  }
+  assert.equal(admits, 0)
+  assert.equal(
+    admitRequest({ request: req, webServer: {}, connection: { isTrustedRequest: () => true, admit: () => ({ rejection: 401 }) } })?.status,
+    401,
+  )
+  assert.equal(
+    admitRequest({
+      request: req,
+      webServer: {},
+      connection: {
+        isTrustedRequest: () => true,
+        admit: () => { throw new Error('cannot get property "connection.authentication" without inject') },
+      },
+      authentication: { authenticate: () => ({ peer: { principal: { kind: 'owner' } } }) },
+    }),
+    undefined,
+  )
+  await new Promise((resolve) => setImmediate(resolve))
+})
+
 // ---------------------------------------------------------------------------
 // Command injection: every gh argument is an argv entry, never a shell string
 // ---------------------------------------------------------------------------
