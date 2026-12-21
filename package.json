@@ -1,6 +1,6 @@
 {
   "name": "dsh-pr-release-workspace",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "PR and release workspace for DSH: grouped pull requests, file diffs, review comments, CI checks, and an evidence-backed release chain from merged PR to the live market index.",
   "type": "module",
   "main": "lib/index.js",
@@ -28,7 +28,8 @@
     "docs/release-notes-0.1.9.md",
     "docs/release-notes-0.1.11.md",
     "docs/release-notes-0.1.12.md",
-    "docs/release-notes-0.1.13.md"
+    "docs/release-notes-0.1.13.md",
+    "docs/release-notes-0.1.14.md"
   ],
   "keywords": [
     "deepseek",
