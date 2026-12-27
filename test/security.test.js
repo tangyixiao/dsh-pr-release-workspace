@@ -789,3 +789,19 @@ test('routes are not registered when owner admission is unavailable or its gette
     assert.equal(registered.length, 0)
   }
 })
+
+test('DSH 0.4.0-rc.1 Cordis 4.3 connection:authentication colon key fallback admits owner', () => {
+  const admitted = request({ host: '127.0.0.1:13787', 'content-type': 'application/json' })
+  assert.equal(
+    admitRequest({
+      request: admitted,
+      webServer: {},
+      connection: {
+        isTrustedRequest: () => true,
+        admit: () => { throw new Error('cannot get property "connection:authentication" without inject') },
+      },
+      getAuthentication: () => ({ authenticate: () => ({ peer: { principal: { kind: 'owner' } } }) }),
+    }),
+    undefined,
+  )
+})
