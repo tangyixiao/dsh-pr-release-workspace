@@ -32,7 +32,7 @@ dsh plugin --profile web add dsh-pr-release-workspace@0.1.16
 | --- | --- |
 | 源码版本 | `0.1.16` · 以 [package.json](package.json) 为准 |
 | 分发方式 | `npm` · [Releases](https://github.com/tangyixiao/dsh-pr-release-workspace/releases) |
-| DSH | `>=0.2.2-rc.1 <0.3.0-0 \|\| 0.3.0-rc.2 \|\| 0.3.0-rc.3 \|\| 0.3.0-rc.4 \|\| 0.3.0-rc.5 \|\| 0.4.0-rc.1` |
+| DSH | `>=0.2.2-rc.1 <0.3.0-0 \|\| 0.3.0-rc.2 \|\| 0.3.0-rc.3 \|\| 0.3.0-rc.4 \|\| 0.3.0-rc.5 \|\| 0.4.0-rc.1 \|\| 0.4.0-rc.2` |
 | Node.js | `>=22` |
 | 开发状态 | [Open issues](https://github.com/tangyixiao/dsh-pr-release-workspace/issues?q=is%3Aissue+is%3Aopen) · [CI](https://github.com/tangyixiao/dsh-pr-release-workspace/actions) |
 

@@ -32,7 +32,7 @@ Install and sign in to GitHub CLI with `gh auth login`. Open Pull requests and p
 | --- | --- |
 | Source version | `0.1.16` · see [package.json](package.json) |
 | Distribution | `npm` · [Releases](https://github.com/tangyixiao/dsh-pr-release-workspace/releases) |
-| DSH | `>=0.2.2-rc.1 <0.3.0-0 \|\| 0.3.0-rc.2 \|\| 0.3.0-rc.3 \|\| 0.3.0-rc.4 \|\| 0.3.0-rc.5 \|\| 0.4.0-rc.1` |
+| DSH | `>=0.2.2-rc.1 <0.3.0-0 \|\| 0.3.0-rc.2 \|\| 0.3.0-rc.3 \|\| 0.3.0-rc.4 \|\| 0.3.0-rc.5 \|\| 0.4.0-rc.1 \|\| 0.4.0-rc.2` |
 | Node.js | `>=22` |
 | Development | [Open issues](https://github.com/tangyixiao/dsh-pr-release-workspace/issues?q=is%3Aissue+is%3Aopen) · [CI](https://github.com/tangyixiao/dsh-pr-release-workspace/actions) |
 
